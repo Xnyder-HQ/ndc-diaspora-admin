@@ -125,6 +125,7 @@ const AllEnquiries = () => {
                 <thead>
                   <tr>
                     <th>Full Name</th>
+                    <th>Country</th>
                     <th>Email</th>
                     <th>Phone</th>
                     <th>Subject</th>
@@ -137,6 +138,7 @@ const AllEnquiries = () => {
                   {items.map((item) => (
                     <tr key={item.unique_id}>
                       <td className="xui-font-w-500">{item.name}</td>
+                      <td className="xui-font-sz-85 xui-opacity-6">{item.Country?.name || '-'}</td>
                       <td className="xui-font-sz-85 xui-opacity-6">{item.email}</td>
                       <td className="xui-font-sz-85 xui-opacity-6">{item.phone_number || '-'}</td>
                       <td className="xui-font-sz-85">{item.title}</td>

@@ -130,6 +130,7 @@ const AllFaqs = () => {
                 <thead>
                   <tr>
                     <th>Question</th>
+                    <th>Country</th>
                     <th>Answer</th>
                     <th>Status</th>
                     {(canEdit || canDelete) && <th>Actions</th>}
@@ -139,6 +140,7 @@ const AllFaqs = () => {
                   {items.map((item) => (
                     <tr key={item.unique_id}>
                       <td className="xui-font-w-500">{item.question}</td>
+                      <td className="xui-font-sz-85 xui-opacity-6">{item.Country?.name || '-'}</td>
                       <td className="xui-font-sz-85" style={{ maxWidth: '300px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.answer}</td>
                       <td>
                         <span className={`xui-badge ${item.status === 1 ? 'xui-badge-success' : 'xui-badge-danger'} xui-font-sz-70`}>

@@ -50,12 +50,15 @@ const AllUsers = () => {
   };
 
   const fetchUsers = useCallback(async () => {
+    if (!moduleId || !subModuleId) { setFetchError('You do not have access to this module'); setLoading(false); return; }
     setLoading(true);
     setFetchError('');
     try {
       const response = await usersService.getUsers({
         page: currentPage,
         size: pageSize,
+        module_unique_id: moduleId,
+        sub_module_unique_id: subModuleId,
       });
       handleResponse(response);
     } catch (err: any) {
@@ -63,9 +66,10 @@ const AllUsers = () => {
     } finally {
       setLoading(false);
     }
-  }, [currentPage, pageSize]);
+  }, [moduleId, subModuleId, currentPage, pageSize]);
 
   const searchUsers = useCallback(async (query: string) => {
+    if (!moduleId || !subModuleId) return;
     setLoading(true);
     setFetchError('');
     try {
@@ -73,6 +77,8 @@ const AllUsers = () => {
         search: query,
         page: currentPage,
         size: pageSize,
+        module_unique_id: moduleId,
+        sub_module_unique_id: subModuleId,
       });
       handleResponse(response);
     } catch (err: any) {
@@ -80,7 +86,7 @@ const AllUsers = () => {
     } finally {
       setLoading(false);
     }
-  }, [currentPage, pageSize]);
+  }, [moduleId, subModuleId, currentPage, pageSize]);
 
   const openDeleteModal = (user: User) => {
     setSelectedUser(user);
@@ -122,10 +128,11 @@ const AllUsers = () => {
   };
 
   useEffect(() => {
+    if (!moduleId || !subModuleId) return;
     if (!searchQuery) {
       fetchUsers();
     }
-  }, [currentPage, fetchUsers, searchQuery]);
+  }, [moduleId, subModuleId, currentPage, fetchUsers, searchQuery]);
 
   const getUserInitials = (user: User) => {
     return `${user.firstname.charAt(0)}${user.lastname.charAt(0)}`.toUpperCase();

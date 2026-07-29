@@ -49,7 +49,7 @@ const AddMultipleRoleAcls = () => {
 
   useEffect(() => {
     const fetchOptions = () => {
-      roleAclsService.getRoles().then(res => {
+      roleAclsService.getRoles({ module_unique_id: moduleId }).then(res => {
         if (res.success && res.data) { const data = Array.isArray(res.data) ? res.data : res.data.rows; setRoles(data || []); }
       }).catch(err => console.error('Failed to load roles:', err));
 

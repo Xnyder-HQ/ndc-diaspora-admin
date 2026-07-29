@@ -54,7 +54,7 @@ const RoleAcls = () => {
   useEffect(() => {
     const fetchRoles = async () => {
       try {
-        const response = await roleAclsService.getRoles();
+        const response = await roleAclsService.getRoles({ module_unique_id: moduleId });
         if (response.success && response.data) {
           const rows = Array.isArray(response.data) ? response.data : response.data.rows;
           setRoles(rows || []);

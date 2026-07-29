@@ -76,7 +76,7 @@ const EditUser = () => {
   useEffect(() => {
     const fetchRoles = async () => {
       try {
-        const response = await usersService.getRoles();
+        const response = await usersService.getRoles({ module_unique_id: moduleId });
         if (response.success && response.data) {
           const rolesData = Array.isArray(response.data) ? response.data : response.data.rows;
           setRoles(rolesData || []);

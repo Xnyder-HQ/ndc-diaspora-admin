@@ -184,6 +184,12 @@ const AllPosts = () => {
                       {item.title}
                     </h3>
 
+                    {item.Country && (
+                      <span className="xui-font-sz-70 xui-font-w-500 xui-d-inline-block xui-mb-half" style={{ color: 'var(--primary-600)', backgroundColor: 'var(--primary-50, var(--primary-100))', padding: '2px 8px', borderRadius: '4px' }}>
+                        {item.Country.name}
+                      </span>
+                    )}
+
                     {item.stripped && (
                       <p className="xui-font-sz-80 xui-mb-1 xui-opacity-5" style={{ lineHeight: '1.5', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                         {item.stripped}

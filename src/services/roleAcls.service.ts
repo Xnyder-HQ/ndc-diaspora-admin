@@ -193,8 +193,9 @@ export const roleAclsService = {
     return response.data;
   },
 
-  getRoles: async (): Promise<{ success: boolean; data: RoleOption[] | { rows: RoleOption[] } | null }> => {
-    const response = await api.get('/user/roles');
+  getRoles: async (params?: { module_unique_id?: string; sub_module_unique_id?: string }): Promise<{ success: boolean; data: RoleOption[] | { rows: RoleOption[] } | null }> => {
+    const query = params ? buildQueryParams(params) : '';
+    const response = await api.get(`/user/roles${query ? `?${query}` : ''}`);
     return response.data;
   },
 

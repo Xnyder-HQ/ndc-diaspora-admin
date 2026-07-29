@@ -9,6 +9,7 @@ export interface Faq {
   status: number;
   createdAt: string;
   updatedAt: string;
+  Country?: { unique_id: string; name: string; stripped: string };
 }
 
 export interface FaqsResponse {
