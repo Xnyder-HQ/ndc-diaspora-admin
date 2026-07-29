@@ -51,12 +51,12 @@ const EditUser = () => {
   const canEdit = accessResult.accessTypes.includes('edit');
 
   const fetchUser = useCallback(async () => {
-    if (!id) return;
+    if (!id || !moduleId) return;
 
     setLoading(true);
     setFetchError('');
     try {
-      const response = await usersService.getUser(id);
+      const response = await usersService.getUser(id, { module_unique_id: moduleId });
       if (response.success && response.data) {
         setUser(response.data);
       } else {
@@ -67,7 +67,7 @@ const EditUser = () => {
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, moduleId]);
 
   useEffect(() => {
     fetchUser();

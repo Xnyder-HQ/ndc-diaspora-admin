@@ -51,11 +51,11 @@ const AddMultipleAcls = () => {
 
   useEffect(() => {
     const fetchOptions = () => {
-      aclsService.getUsers().then(res => {
+      aclsService.getUsers({ module_unique_id: moduleId }).then(res => {
         if (res.success && res.data) { const data = Array.isArray(res.data) ? res.data : res.data.rows; setUsers(data || []); }
       }).catch(err => console.error('Failed to load users:', err));
 
-      aclsService.getModules().then(res => {
+      aclsService.getModules({ module_unique_id: moduleId }).then(res => {
         if (res.success && res.data) { const data = Array.isArray(res.data) ? res.data : res.data.rows; setModules(data || []); }
       }).catch(err => console.error('Failed to load modules:', err));
     };

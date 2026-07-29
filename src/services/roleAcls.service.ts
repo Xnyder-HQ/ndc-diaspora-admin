@@ -199,8 +199,9 @@ export const roleAclsService = {
     return response.data;
   },
 
-  getModules: async (): Promise<{ success: boolean; data: ModuleOption[] | { rows: ModuleOption[] } | null }> => {
-    const response = await api.get('/user/modules');
+  getModules: async (params?: { module_unique_id?: string }): Promise<{ success: boolean; data: ModuleOption[] | { rows: ModuleOption[] } | null }> => {
+    const query = params ? buildQueryParams(params) : '';
+    const response = await api.get(`/user/modules${query ? `?${query}` : ''}`);
     return response.data;
   },
 };

@@ -65,7 +65,7 @@ const AddRoleAcl = () => {
         if (res.success && res.data) { const rows = Array.isArray(res.data) ? res.data : res.data.rows; setRoles(rows || []); }
       }).catch(err => console.error('Failed to load roles:', err));
 
-      roleAclsService.getModules().then(res => {
+      roleAclsService.getModules({ module_unique_id: moduleId }).then(res => {
         if (res.success && res.data) { const rows = Array.isArray(res.data) ? res.data : res.data.rows; setModules(rows || []); }
       }).catch(err => console.error('Failed to load modules:', err));
     };

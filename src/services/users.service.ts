@@ -92,8 +92,8 @@ export const usersService = {
     return response.data;
   },
 
-  getUser: async (unique_id: string): Promise<UserResponse> => {
-    const query = buildQueryParams({ unique_id });
+  getUser: async (unique_id: string, params?: { module_unique_id?: string }): Promise<UserResponse> => {
+    const query = buildQueryParams({ unique_id, email: '', phone_number: '', ...params });
     const response = await api.get(`/root/user?${query}`);
     return response.data;
   },

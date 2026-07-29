@@ -209,13 +209,15 @@ export const aclsService = {
     return response.data;
   },
 
-  getModules: async (): Promise<{ success: boolean; data: ModuleOption[] | { rows: ModuleOption[] } | null }> => {
-    const response = await api.get('/user/modules');
+  getModules: async (params?: { module_unique_id?: string }): Promise<{ success: boolean; data: ModuleOption[] | { rows: ModuleOption[] } | null }> => {
+    const query = params ? buildQueryParams(params) : '';
+    const response = await api.get(`/user/modules${query ? `?${query}` : ''}`);
     return response.data;
   },
 
-  getUsers: async (): Promise<{ success: boolean; data: UserOption[] | { rows: UserOption[] } | null }> => {
-    const response = await api.get('/root/users');
+  getUsers: async (params?: { module_unique_id?: string }): Promise<{ success: boolean; data: UserOption[] | { rows: UserOption[] } | null }> => {
+    const query = params ? buildQueryParams(params) : '';
+    const response = await api.get(`/root/users${query ? `?${query}` : ''}`);
     return response.data;
   },
 };

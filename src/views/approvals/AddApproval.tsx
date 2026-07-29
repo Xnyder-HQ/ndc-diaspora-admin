@@ -58,7 +58,7 @@ const AddApproval = () => {
   useEffect(() => {
     const fetchOptions = async () => {
       try {
-        const modulesRes = await approvalsService.getModules();
+        const modulesRes = await approvalsService.getModules({ module_unique_id: moduleId });
         if (modulesRes.success && modulesRes.data) {
           const rows = Array.isArray(modulesRes.data) ? modulesRes.data : modulesRes.data.rows;
           setModules(rows || []);

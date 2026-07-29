@@ -63,11 +63,11 @@ const AddAcl = () => {
 
   useEffect(() => {
     const fetchOptions = () => {
-      aclsService.getUsers().then(res => {
+      aclsService.getUsers({ module_unique_id: moduleId }).then(res => {
         if (res.success && res.data) { const rows = Array.isArray(res.data) ? res.data : res.data.rows; setUsers(rows || []); }
       }).catch(err => console.error('Failed to load users:', err));
 
-      aclsService.getModules().then(res => {
+      aclsService.getModules({ module_unique_id: moduleId }).then(res => {
         if (res.success && res.data) { const rows = Array.isArray(res.data) ? res.data : res.data.rows; setModules(rows || []); }
       }).catch(err => console.error('Failed to load modules:', err));
     };

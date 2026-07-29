@@ -53,7 +53,7 @@ const AddMultipleRoleAcls = () => {
         if (res.success && res.data) { const data = Array.isArray(res.data) ? res.data : res.data.rows; setRoles(data || []); }
       }).catch(err => console.error('Failed to load roles:', err));
 
-      roleAclsService.getModules().then(res => {
+      roleAclsService.getModules({ module_unique_id: moduleId }).then(res => {
         if (res.success && res.data) { const data = Array.isArray(res.data) ? res.data : res.data.rows; setModules(data || []); }
       }).catch(err => console.error('Failed to load modules:', err));
     };
