@@ -4,6 +4,8 @@ import { Navbar } from '../../components/layout';
 import { MetricCard } from '../../components/overview';
 import { Bullhorn, Category, Email, Calendar, Catalog, DocumentSet, Image, Book, LetterAa, Edit } from '@carbon/icons-react';
 import { useGeneral } from '../../context/GeneralContext';
+import { EmptyState, ErrorState } from '../../components/common';
+import { OverviewSkeleton } from '../../components/skeletons';
 import analyticsService from '../../services/analytics.service';
 import type { CountryPortalStats } from '../../services/analytics.service';
 
@@ -32,14 +34,12 @@ const CountryPortalOverview = () => {
       <Navbar title="Country Portal Overview" subtitle="Country portal statistics at a glance" />
       <div className="xui-py-1-half">
         {loading ? (
-          <div className="xui-d-flex xui-flex-ai-center xui-flex-jc-center" style={{ minHeight: '200px', color: 'var(--neutral-400)', fontSize: '14px' }}>
-            Loading stats...
-          </div>
+          <OverviewSkeleton />
         ) : error ? (
-          <div className="xui-d-flex xui-flex-ai-center xui-flex-jc-center" style={{ minHeight: '200px', color: 'var(--error)', fontSize: '14px' }}>
-            {error}
-          </div>
-        ) : stats ? (
+          <ErrorState title="Failed to load country portal stats" message={error} />
+        ) : !stats ? (
+          <EmptyState title="No stats available" message="There are no statistics to display yet." />
+        ) : (
           <div className="xui-d-grid xui-grid-col-2 xui-md-grid-col-4 xui-grid-gap-1">
             <MetricCard title="Announcements" value={stats.total_announcements} icon={<Bullhorn size={24} />} iconBgColor="var(--info-light)" iconColor="var(--info)" />
             <MetricCard title="Categories" value={stats.total_categories} icon={<Category size={24} />} iconBgColor="var(--primary-100)" iconColor="var(--primary-700)" />
@@ -52,7 +52,7 @@ const CountryPortalOverview = () => {
             <MetricCard title="Newsletter" value={stats.total_newsletters} icon={<LetterAa size={24} />} iconBgColor="#fce7f3" iconColor="#ed3337" />
             <MetricCard title="Posts" value={stats.total_posts} icon={<Edit size={24} />} iconBgColor="var(--success-light)" iconColor="var(--success)" />
           </div>
-        ) : null}
+        )}
       </div>
     </div>
   );

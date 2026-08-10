@@ -28,6 +28,16 @@ export interface EnquiryResponse {
   data: Enquiry | null;
 }
 
+export interface EnquiryStats {
+  total_enquiries: number;
+}
+
+export interface EnquiryStatsResponse {
+  success: boolean;
+  message: string;
+  data: EnquiryStats | null;
+}
+
 interface PaginationParams { page?: number; size?: number; orderBy?: string; sortBy?: 'ASC' | 'DESC'; module_unique_id: string; sub_module_unique_id?: string; }
 interface SearchParams extends PaginationParams { search: string; }
 interface FilterParams extends PaginationParams { start_date: string; end_date: string; }
@@ -39,6 +49,16 @@ const buildQueryParams = (params: Record<string, any>): string => {
 };
 
 const enquiriesService = {
+  getStats: async (params: Omit<PaginationParams, 'page' | 'size'>): Promise<EnquiryStatsResponse> => {
+    const response = await api.get(`/user/enquiry/stats?${buildQueryParams(params)}`);
+    return response.data;
+  },
+
+  portalGetStats: async (params: Omit<PaginationParams, 'page' | 'size'>): Promise<EnquiryStatsResponse> => {
+    const response = await api.get(`/portal/enquiry/stats?${buildQueryParams(params)}`);
+    return response.data;
+  },
+
   add: async (data: Record<string, any>): Promise<EnquiryResponse> => {
     const response = await api.post(`/add/enquiry`, data);
     return response.data;

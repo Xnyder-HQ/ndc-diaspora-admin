@@ -14,7 +14,7 @@ import type { Category } from '../../services/categories.service';
 import { Alert, showAlert, ImageUpload } from '../../components/common';
 import { extractErrorMessage, sanitizeHTML } from '../../utils/formatters';
 
-interface FormData { country_unique_id: string; title: string; alt_text: string; caption: string; category_unique_id: string; tags: string[]; }
+interface FormData { country_unique_id: string; title: string; alt_text: string; category_unique_id: string; tags: string[]; }
 
 const AddPost = () => {
   const router = useRouter();
@@ -31,7 +31,7 @@ const AddPost = () => {
 
   const accessIds = getAccessIds('country-portal', 'posts');
 
-  const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm<FormData>({ defaultValues: { country_unique_id: '', title: '', alt_text: '', caption: '', category_unique_id: '', tags: [] } });
+  const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm<FormData>({ defaultValues: { country_unique_id: '', title: '', alt_text: '', category_unique_id: '', tags: [] } });
   const tags = watch('tags');
   const selectedCandidateId = watch('country_unique_id');
 
@@ -71,7 +71,6 @@ const AddPost = () => {
           country_unique_id: data.country_unique_id,
           title: data.title,
           ...(data.alt_text && { alt_text: data.alt_text }),
-          ...(data.caption && { caption: data.caption }),
           description: cleanDescription,
           ...(data.category_unique_id && { category_unique_id: data.category_unique_id }),
           ...(image && { image, image_public_id: imagePublicId }),
@@ -115,10 +114,6 @@ const AddPost = () => {
               <div className="xui-form-box">
                 <label htmlFor="alt_text">Alt Text (SEO)</label>
                 <input type="text" id="alt_text" placeholder="Enter alt text for SEO" {...register('alt_text')} />
-              </div>
-              <div className="xui-form-box">
-                <label htmlFor="caption">Caption</label>
-                <input type="text" id="caption" placeholder="Enter image caption" {...register('caption')} />
               </div>
               <div className="xui-form-box">
                 <label htmlFor="category_unique_id" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>Category <a href="/dashboard/country-portal/categories/add" target="_blank" rel="noopener noreferrer" style={{ fontSize: '11px', color: 'var(--primary-600)', fontWeight: 500, backgroundColor: 'var(--primary-100)', padding: '2px 10px', borderRadius: '20px', textDecoration: 'none' }}>+ Add new</a></label>

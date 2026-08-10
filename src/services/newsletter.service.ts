@@ -16,6 +16,16 @@ export interface NewsletterResponse {
   data: { count: number; rows: Newsletter[]; pages: number } | Newsletter[] | null;
 }
 
+export interface NewsletterStats {
+  total_newsletters: number;
+}
+
+export interface NewsletterStatsResponse {
+  success: boolean;
+  message: string;
+  data: NewsletterStats | null;
+}
+
 interface PaginationParams { page?: number; size?: number; orderBy?: string; sortBy?: 'ASC' | 'DESC'; module_unique_id: string; sub_module_unique_id?: string; }
 interface FilterParams extends PaginationParams { start_date: string; end_date: string; }
 
@@ -26,6 +36,16 @@ const buildQueryParams = (params: Record<string, any>): string => {
 };
 
 const newsletterService = {
+  getStats: async (params: Omit<PaginationParams, 'page' | 'size'>): Promise<NewsletterStatsResponse> => {
+    const response = await api.get(`/user/newsletter/stats?${buildQueryParams(params)}`);
+    return response.data;
+  },
+
+  portalGetStats: async (params: Omit<PaginationParams, 'page' | 'size'>): Promise<NewsletterStatsResponse> => {
+    const response = await api.get(`/portal/newsletter/stats?${buildQueryParams(params)}`);
+    return response.data;
+  },
+
   getAll: async (params: PaginationParams): Promise<NewsletterResponse> => {
     const response = await api.get(`/user/newsletter?${buildQueryParams(params)}`);
     return response.data;

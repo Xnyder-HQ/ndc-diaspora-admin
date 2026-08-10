@@ -5,6 +5,8 @@ import { Navbar } from '../../components/layout';
 import { MetricCard } from '../../components/overview';
 import { Globe, UserMultiple, UserAdmin, Security } from '@carbon/icons-react';
 import { useGeneral } from '../../context/GeneralContext';
+import { EmptyState, ErrorState } from '../../components/common';
+import { OverviewSkeleton } from '../../components/skeletons';
 import analyticsService from '../../services/analytics.service';
 import type { DiasporaStats } from '../../services/analytics.service';
 
@@ -39,14 +41,12 @@ const DiasporaOverview = () => {
 
       <div className="xui-py-1-half">
         {loading ? (
-          <div className="xui-d-flex xui-flex-ai-center xui-flex-jc-center" style={{ minHeight: '200px', color: 'var(--neutral-400)', fontSize: '14px' }}>
-            Loading stats...
-          </div>
+          <OverviewSkeleton />
         ) : error ? (
-          <div className="xui-d-flex xui-flex-ai-center xui-flex-jc-center" style={{ minHeight: '200px', color: 'var(--error)', fontSize: '14px' }}>
-            {error}
-          </div>
-        ) : stats ? (
+          <ErrorState title="Failed to load diaspora stats" message={error} />
+        ) : !stats ? (
+          <EmptyState title="No stats available" message="There are no statistics to display yet." />
+        ) : (
           <>
             <div className="xui-d-grid xui-grid-col-2 xui-md-grid-col-4 xui-grid-gap-1 xui-mb-2">
               <MetricCard title="Countries" value={stats.total_countries} icon={<Globe size={24} />} iconBgColor="var(--info-light)" iconColor="var(--info)" />
@@ -136,7 +136,7 @@ const DiasporaOverview = () => {
               </div>
             )}
           </>
-        ) : null}
+        )}
       </div>
     </div>
   );
